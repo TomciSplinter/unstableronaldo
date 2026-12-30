@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The White Room</title>
+<meta name="claude:search" content="A photoreal walkable 3D world in the browser: a scanned-looking man with messy black hair, white tee and shorts inside an empty white plaster studio with one door. Walk, run, jump, point, and go through the door into the next room, with real shadows, bounced light and floor reflections.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f22;--paper:#f4f5f3;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9dcda;color:var(--ink);font:500 15px/1.35 "Familjen Grotesk",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#room{position:fixed;top:20px;left:22px;margin:0;font-size:17px;font-weight:600}
+#hint{position:fixed;top:44px;left:22px;margin:0;max-width:70vw;opacity:.75;transition:opacity .6s}
+#acts{position:fixed;right:18px;bottom:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+button{font:inherit;font-weight:600;color:var(--ink);background:rgba(255,255,255,.78);border:0;border-radius:24px;min-height:48px;padding:0 20px;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 5px rgba(30,40,45,.22)}
+button:active,#door{background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:3px solid #2f62c9;outline-offset:2px}
+[hidden]{display:none!important}
+#stick{position:fixed;left:26px;bottom:28px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 1px 5px rgba(30,40,45,.18);pointer-events:none}
+#knob{position:absolute;left:33px;top:33px;width:46px;height:46px;border-radius:50%;background:var(--ink);opacity:.82}
+@media (hover:hover) and (pointer:fine){#stick{display:none}}
+#fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;background:#e3e5e3;text-align:center;padding:30px;transition:opacity .6s}
+#bar{width:190px;height:4px;border-radius:2px;background:#c4c9c7;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(.02)}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Photoreal 3D white studio with a man you can walk around"></canvas>
+<h1 id="room">Room 1</h1>
+<p id="hint"></p>
+<div id="stick"><div id="knob"></div></div>
+<div id="acts">
+<button id="door" hidden>Open door</button>
+<button id="point">Point</button>
+<button id="jump">Jump</button>
+</div>
+<div id="fade"></div>
+<div id="load"><span id="msg">Loading the room</span><div id="bar"><i id="fill"></i></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="./world.js"></script>
+</body>
+</html>
